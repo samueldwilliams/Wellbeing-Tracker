@@ -1,0 +1,24 @@
+line graph of 3 day rolling average - done
+select by mood - done
+notes section (limit word count) - done
+settings page (delete data, add/adjust moods) - done
+smart groupings of ring graphs - nah
+composite score? - nah
+fix frequency graph - doneish
+expand the web boundaries - eh
+work on mobile 
+ring graph bigger on mobile - done
+ring graph spin - done
+ring grpah shadow - done
+un-color code the mood selection data input - 
+move expanded info to above frequency - done
+hover tooltip above graphs on mobile - done
+clean up text and headings
+condense spectrum/snapshot info - done
+create users so can start using but have beta - nah
+mobile table and swipe - done
+improve optics on the trendline - done
+mobile history expansion format - done
+
+look over code, remove redundancies. 
+make it a pwa

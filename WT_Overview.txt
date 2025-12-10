@@ -1,0 +1,13 @@
+Overview: Application for logging/tracking/analyzing wellness related data. Running on a local server with just a single user accessing both a mobile pwa and a laptop web version. No need for offline functionality. Let's use a Svelte frontend, Node.js and Express backend, and SQLite database.
+
+App overview:
+-a screen for data input: mood data and percieved energy data
+-a snapshot screen: basic visual representation of the historical data
+-an analysis page: various graphical representations and expanded information
+-a settings page
+
+Look through the existing code for MoodTracker for a functionality reference. 
+
+file:///C:/Users/wsamd17/Documents/Cursor_Proj/MoodTracker
+
+Use this as a template for the functionality of data input and some of the graphs needed. Ignore the 'recent entries' page. Keep the visuals really simple intitially as a lot of this needs to get re-worked. The bar graphs do not look good or function well so hold off on those for now too. 

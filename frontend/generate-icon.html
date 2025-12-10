@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a2a3a;
+            color: #e2e8f0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        canvas {
+            border: 2px solid #3d9b85;
+            margin: 10px;
+            display: block;
+        }
+        button {
+            background: #3d9b85;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2d7a6a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Wellbeing Tracker Icon Generator</h1>
+        <p>Click the buttons below to generate and download the icons:</p>
+        
+        <canvas id="icon192" width="192" height="192"></canvas>
+        <button onclick="downloadIcon(192)">Download icon-192.png</button>
+        
+        <canvas id="icon512" width="512" height="512" style="margin-top: 20px;"></canvas>
+        <button onclick="downloadIcon(512)">Download icon-512.png</button>
+    </div>
+
+    <script>
+        // Color gradient function (matches getColorFromValue)
+        function getColorFromValue(value) {
+            const v = Math.max(0, Math.min(10, value));
+            const normalizedValue = v / 10;
+            const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+            
+            const blue = { r: 66, g: 146, b: 185 };     // #4292b9
+            const green = { r: 143, g: 215, b: 159 };   // #8fd79f
+            const yellow = { r: 255, g: 245, b: 78 };   // #fff54e
+            
+            let r, g, b;
+            if (normalizedValue < 0.5) {
+                const t = normalizedValue * 2;
+                r = lerp(blue.r, green.r, t);
+                g = lerp(blue.g, green.g, t);
+                b = lerp(blue.b, green.b, t);
+            } else {
+                const t = (normalizedValue - 0.5) * 2;
+                r = lerp(green.r, yellow.r, t);
+                g = lerp(green.g, yellow.g, t);
+                b = lerp(green.b, yellow.b, t);
+            }
+            
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function generateIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const outerRadius = size * 0.45;
+            const innerRadius = size * 0.25;
+            
+            // Background color (#1a2a3a)
+            ctx.fillStyle = '#1a2a3a';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Create energy ring with gradient segments
+            const segments = 12; // Number of segments to show gradient
+            const anglePerSegment = (Math.PI * 2) / segments;
+            
+            for (let i = 0; i < segments; i++) {
+                const startAngle = i * anglePerSegment - Math.PI / 2; // Start at top
+                const endAngle = (i + 1) * anglePerSegment - Math.PI / 2;
+                
+                // Value from 0 to 10 for gradient
+                const value = (i / segments) * 10;
+                const color = getColorFromValue(value);
+                
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, outerRadius, startAngle, endAngle, false);
+                ctx.arc(centerX, centerY, innerRadius, endAngle, startAngle, true);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+            }
+            
+            // Add subtle inner circle for depth
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, innerRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a2a3a';
+            ctx.fill();
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`icon${size}`);
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon-${size}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Generate icons on load
+        window.addEventListener('load', () => {
+            const canvas192 = document.getElementById('icon192');
+            const canvas512 = document.getElementById('icon512');
+            generateIcon(canvas192, 192);
+            generateIcon(canvas512, 512);
+        });
+    </script>
+</body>
+</html>
+
